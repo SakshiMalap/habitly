@@ -1,0 +1,143 @@
+/* Colors and spacing are defined once here */
+:root {
+  --navy: #0B1F3A;
+  --teal: #14B8A6;
+  --teal-dark: #0F9D8E;
+  --bg: #F8FAFC;
+  --white: #FFFFFF;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
+  --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+header {
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: var(--space-1) solid var(--teal);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+h2 {
+  margin-bottom: var(--space-2);
+}
+
+/* Phone first: one column */
+.stats,
+.habits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stats strong {
+  font-size: 2rem;
+}
+
+.habit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.emoji {
+  font-size: 2rem;
+}
+
+.streak {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+button {
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--teal);
+  border: none;
+  border-radius: var(--space-1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--teal-dark);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+footer {
+  text-align: center;
+  padding: var(--space-3) var(--space-2);
+}
+
+/* Tablet and laptop */
+@media (min-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .habits {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
