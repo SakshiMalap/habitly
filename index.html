@@ -13,67 +13,43 @@
   <header>
     <div class="container header-row">
       <h1><span aria-hidden="true">✅</span> Habitly</h1>
-      <p>Wednesday, 16 December</p>
+      <p id="today-date"></p>
     </div>
   </header>
 
   <main class="container">
+    <section class="card quote" aria-label="Daily quote">
+      <p id="quote-text">Loading...</p>
+      <p id="quote-author" class="quote-author"></p>
+    </section>
+
     <section class="stats" aria-label="Summary">
-      <div class="card"><p>Done today</p><strong>3/6</strong></div>
-      <div class="card"><p>Best streak</p><strong>12 days</strong></div>
-      <div class="card"><p>This week</p><strong>78%</strong></div>
+      <div class="card"><p>Done today</p><strong id="stat-done">0/0</strong></div>
+      <div class="card"><p>Total habits</p><strong id="stat-total">0</strong></div>
+      <div class="card"><p>Today's progress</p><strong id="stat-percent">0%</strong></div>
+    </section>
+
+    <section aria-labelledby="add-title" class="card add-habit">
+      <h2 id="add-title">Add a habit</h2>
+      <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Pick an emoji"></div>
+      <div class="add-row">
+        <label for="habit-input" class="visually-hidden">Habit name</label>
+        <input type="text" id="habit-input" placeholder="e.g. Drink water" maxlength="40" autocomplete="off">
+        <button type="button" id="add-btn" class="btn">Add habit</button>
+      </div>
+      <p id="message" class="message" role="alert" aria-live="polite"></p>
     </section>
 
     <section aria-labelledby="habits-title">
       <h2 id="habits-title">Your habits</h2>
-      <div class="habits">
-        <article class="card habit">
-          <span class="emoji" aria-hidden="true">💧</span>
-          <h3>Drink water</h3>
-          <p class="streak">🔥 7 days</p>
-          <button type="button">Complete</button>
-        </article>
-
-        <article class="card habit">
-          <span class="emoji" aria-hidden="true">📚</span>
-          <h3>Read 20 minutes</h3>
-          <p class="streak">🔥 12 days</p>
-          <button type="button">Complete</button>
-        </article>
-
-        <article class="card habit">
-          <span class="emoji" aria-hidden="true">🏃</span>
-          <h3>Exercise</h3>
-          <p class="streak">🔥 4 days</p>
-          <button type="button">Complete</button>
-        </article>
-
-        <article class="card habit">
-          <span class="emoji" aria-hidden="true">🧘</span>
-          <h3>Meditate</h3>
-          <p class="streak">🔥 9 days</p>
-          <button type="button">Complete</button>
-        </article>
-
-        <article class="card habit">
-          <span class="emoji" aria-hidden="true">💻</span>
-          <h3>Practise coding</h3>
-          <p class="streak">🔥 5 days</p>
-          <button type="button">Complete</button>
-        </article>
-
-        <article class="card habit">
-          <span class="emoji" aria-hidden="true">😴</span>
-          <h3>Sleep by 11 pm</h3>
-          <p class="streak">🔥 3 days</p>
-          <button type="button">Complete</button>
-        </article>
-      </div>
+      <div class="habits" id="habits"></div>
     </section>
   </main>
 
   <footer>
-    <p>Built with the CodGen Frontend Internship | codgen.in</p>
+    <p>Built with the CodGen Frontend Internship | <a href="https://codgen.in">codgen.in</a></p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
