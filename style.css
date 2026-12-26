@@ -141,3 +141,184 @@ footer {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
 }
+
+/* ===== Week 2 additions ===== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+footer a {
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+/* Quote card */
+.quote {
+  border-left: var(--space-1) solid var(--teal);
+}
+
+.quote:hover {
+  transform: none;
+}
+
+#quote-text {
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+.quote-author {
+  margin-top: var(--space-1);
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+
+/* Add habit form */
+.add-habit:hover {
+  transform: none;
+}
+
+.add-habit h2 {
+  font-size: 1.25rem;
+}
+
+.emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.emoji-option {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  font-size: 1.5rem;
+  background: var(--bg);
+  border: 2px solid transparent;
+}
+
+.emoji-option:hover {
+  background: #E2E8F0;
+}
+
+.emoji-option[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: #CCFBF1;
+}
+
+.add-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: var(--space-2);
+  font: inherit;
+  color: var(--navy);
+  background: var(--white);
+  border: 2px solid #CBD5E1;
+  border-radius: var(--space-1);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.add-row .btn {
+  margin-top: 0;
+}
+
+.message {
+  min-height: var(--space-3);
+  margin-top: var(--space-1);
+  font-weight: 600;
+}
+
+.message.error {
+  color: #B91C1C;
+}
+
+.message.success {
+  color: var(--teal-dark);
+}
+
+/* Habit card actions */
+.habit-name {
+  word-break: break-word;
+}
+
+.habit-actions {
+  display: flex;
+  gap: var(--space-1);
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.habit-actions button {
+  margin-top: 0;
+}
+
+.habit-actions .btn-complete {
+  flex: 1;
+}
+
+.btn-complete.done {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn-complete.done:hover {
+  background: #14345F;
+}
+
+.habit.is-done {
+  border: 2px solid var(--teal);
+}
+
+.btn-delete {
+  width: auto;
+  padding: var(--space-2);
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.btn-delete:hover {
+  background: #FECACA;
+}
+
+/* Empty state */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+}
+
+.empty:hover {
+  transform: none;
+}
+
+.empty .emoji {
+  font-size: 3rem;
+}
+
+@media (min-width: 600px) {
+  .add-row {
+    flex-direction: row;
+  }
+
+  .add-row .btn {
+    width: auto;
+    white-space: nowrap;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
